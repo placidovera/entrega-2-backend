@@ -1,12 +1,20 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Productos</title>
-    <link rel="stylesheet" href="/css/realTime.css">
+  <meta charset="UTF-8">
+  <title>Mi tienda</title>
+   
 </head>
 <body>
-    {{{body}}}
+  <nav>
+    <a href="/">Home</a>
+    <a href="/cart">Carrito (<span id="cart-count">0</span>)</a>
+  </nav>
+
+  {{{body}}}
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/cart.js"></script>
+   <link rel="stylesheet" href="/css/style.css">
 </body>
 </html>

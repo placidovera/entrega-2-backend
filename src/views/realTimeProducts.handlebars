@@ -1,16 +1,22 @@
+<h1 class="page-title">Lista de productos</h1>
 
-<h1>Productos en tiempo real</h1>
+<div class="products-grid">
+  {{#each productos}}
+    <div class="product-card">
+      <div class="product-title">{{this.title}}</div>
 
-<ul id="lista-productos"></ul>
+      <div class="product-meta">
+        <span class="price">$ {{this.price}}</span>
+        <span class="category">{{this.category}}</span>
+      </div>
 
-<h3>Agregar producto</h3>
-<input id="title" placeholder="Título" />
-<input id="price" placeholder="Precio" type="number" />
-<button id="agregar">Agregar</button>
+      <button 
+        class="add-to-cart" 
+        data-id="{{this._id}}">
+          Agregar al carrito
+      </button>
+    </div>
+  {{/each}}
+</div>
 
-<h3>Eliminar producto</h3>
-<input id="idEliminar" placeholder="ID a eliminar" type="number" />
-<button id="eliminar">Eliminar</button>
-
-<script src="/socket.io/socket.io.js"></script>
-<script src="/js/realTime.js"></script>
+<script src="/js/cart.js"></script>

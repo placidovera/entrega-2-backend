@@ -6,8 +6,8 @@ const router = Router();
 // RUTA PRODUCTO INDIVIDUAL
 router.get("/:pid", async (req, res) => {
   try {
-    const { pid } = req.params; // ID del producto
-    const producto = await Product.findById(pid).lean(); // Obtener producto y convertir a objeto plano
+    const { pid } = req.params;
+    const producto = await Product.findById(pid).lean();
 
     if (!producto) {
       return res.status(404).send("Producto no encontrado");

@@ -52,7 +52,7 @@ html, body {
   color: #00b0ff;
 }
 
-.add-to-cart {
+.add-to-cart ,.view-details{
   border: 0;
   padding: 8px 14px;
   border-radius: 10px;

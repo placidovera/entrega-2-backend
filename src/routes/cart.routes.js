@@ -105,5 +105,23 @@ router.delete("/:cid/products/:pid", async (req, res) => {
     return res.status(500).json({ error: "ERROR ELIMINANDO PRODUCTO" });
   }
 });
+// ELIMINAR CARRITO COMPLETO
+router.delete("/:cid", async (req, res) => {
+  try {
+    const { cid } = req.params;
+
+    const deletedCart = await Cart.findByIdAndDelete(cid);
+
+    if (!deletedCart) {
+      return res.status(404).json({ message: "CARRITO NO ENCONTRADO" });
+    }
+
+    return res.json({ message: "Carrito eliminado correctamente" });
+  } catch (err) {
+    console.error(err);
+    return res.status(500).json({ error: "ERROR ELIMINANDO CARRITO" });
+  }
+});
+
 
 export default router;

@@ -4,7 +4,8 @@ import mongoosePaginate from "mongoose-paginate-v2";
 const productSchema = new mongoose.Schema({
   title: { 
     type: String,
-    required: true 
+    required: true, 
+    index: true    
   },
   price: {
     type: Number,
@@ -12,7 +13,8 @@ const productSchema = new mongoose.Schema({
   },
   category: { 
     type: String,
-    required: true
+    required: true,
+    index: true     
   },
   stock: {
     type: Number,

@@ -3,6 +3,7 @@ import { conectMongoDb} from "./config/db/conect.config.js";
 import productRouter from "./routes/prodRouter.js";
 import cartRouter from "./routes/cart.routes.js";
 import viewRouter from "./routes/view.routes.js";
+import prodDetail from "./routes/prodDetail.js"
 import { createServer } from "http";
 import { Server } from "socket.io";
 import { engine } from "express-handlebars";
@@ -32,6 +33,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/", viewRouter);
 app.use("/api/products", productRouter);
 app.use("/api/cart", cartRouter);
+app.use("/product",prodDetail)
 
 // SERVIDOR
 httpServer.listen(PORT, () => {

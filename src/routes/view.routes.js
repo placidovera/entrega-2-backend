@@ -1,33 +1,29 @@
-// src/routes/view.routes.js
-import { Router } from "express";
-import { Cart } from "../models/cart.js";
-import { Product } from "../models/Product.js";
+import { Router } from "express"; 
+import { Cart } from "../models/cart.js"; 
+import { Product } from "../models/Product.js"; 
 
-const router = Router();
+const router = Router(); 
 
-// Home (renderiza vista con productos)
 router.get("/", async (req, res) => {
   try {
-    const productos = await Product.find().lean();
-    res.render("home", { productos });
+    const productos = await Product.find().lean(); 
+    res.render("home", { productos }); 
   } catch (err) {
-    console.error(err);
-    res.status(500).send("Error al mostrar productos");
+    console.error(err); 
+    res.status(500).send("Error al mostrar productos"); 
   }
 });
-
-/// Cart view (renderiza la página del carrito, SSR)
+// OBTENER CARRITOS CON PRODUCTOS
 router.get("/cart", async (req, res) => {
   try {
-    const carts = await Cart.find().populate("products.productId");
-    let cart = carts && carts.length ? carts[0] : null;
-
+    const carts = await Cart.find().populate("products.productId"); 
+    let cart = carts && carts.length ? carts[0] : null; 
+// CREAR CARRITO SI NO EXISTE
     if (!cart) {
-      cart = await Cart.create({ products: [] });
+      cart = await Cart.create({ products: [] }); 
     }
-
-    // Mapeamos los items del carrito para que coincidan con la vista
-    const productos = cart.products.map(item => ({
+// MAPEAR PRODUCTOS DEL CARRITO
+    const productos = cart.products.map(item => ({ 
       _id: item.productId._id,
       title: item.productId.title,
       price: item.productId.price,
@@ -35,16 +31,15 @@ router.get("/cart", async (req, res) => {
       quantity: item.quantity
     }));
 
-    res.render("realTimeProducts", {
+    res.render("realTimeProducts", { 
       cartId: cart._id.toString(),
       productos
     });
 
   } catch (err) {
-    console.error(err);
+    console.error(err); 
     res.status(500).send("Error mostrando carrito");
   }
 });
 
-
-export default router;
+export default router; 

@@ -7,16 +7,11 @@
 
       <div class="product-meta">
         <span class="price">$ {{this.price}}</span>
-        <span class="category">{{this.category}}</span>
       </div>
 
-      <button 
-        class="add-to-cart" 
-        data-id="{{this._id}}">
-          Agregar al carrito
-      </button>
     </div>
   {{/each}}
 </div>
 
-<script src="/js/cart.js"></script>
+<script src="/socket.io/socket.io.js"></script>
+

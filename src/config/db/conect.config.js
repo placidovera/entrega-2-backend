@@ -2,10 +2,12 @@ import mongoose from "mongoose";
 
 export const conectMongoDb = async () => {
   try {
-    await mongoose.connect("mongodb://127.0.0.1:27017/tu_db_local");
-    console.log("Conectado a MongoDB local");
+    await mongoose.connect(
+      "mongodb+srv://pmartinvera_db_user:pelado1983@cluster0.usuraz5.mongodb.net/?retryWrites=true&w=majority&appName=Cluster0"
+    );
+
+    console.log("Conectado a MongoDB Atlas");
   } catch (error) {
-    console.error("Error al conectar MongoDB local", error);
+    console.error("Error al conectar a MongoDB Atlas:", error);
   }
 };
-

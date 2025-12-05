@@ -1,32 +1,24 @@
-// src/public/js/cart.js
-const socket = io();
+const socket = io(); 
+let cartId = null; 
 
-// Estado local
-let cartId = null;
-
-// Obtener cart y renderizar
 async function loadCart() {
   try {
-    const res = await fetch("/api/cart");
+// OBTENER CARRITO    
+    const res = await fetch("/api/cart"); 
     if (!res.ok) {
-      console.error("No se pudo obtener el carrito", res.status);
+      console.error("NO SE PUDO OBTENER EL CARRITO", res.status); 
       return;
     }
     const data = await res.json();
-    cartId = data.cartId;
+    cartId = data.cartId;   
     renderCart(data.products);
   } catch (err) {
     console.error(err);
   }
 }
-
+// MOSTRAR PRODUCTOS  
 function renderCart(products) {
-  const cartCountEl = document.getElementById("cart-count");
   const cartItemsEl = document.getElementById("cart-items");
-  if (!cartCountEl || !cartItemsEl) return;
-
-  const totalItems = products.reduce((s, p) => s + (p.quantity || 0), 0);
-  cartCountEl.innerText = totalItems;
 
   cartItemsEl.innerHTML = products
     .map(p => `
@@ -38,55 +30,51 @@ function renderCart(products) {
           <button class="remove" data-id="${p.productId ? p.productId._id : ''}">Eliminar</button>
         </div>
       </div>
-    `).join("");
-
+    `).join(""); 
+ // ACTIVAR BOTONES
   bindButtons();
 }
-
+// SUMAR CANTIDAD
 function bindButtons() {
   document.querySelectorAll(".increment").forEach(btn => {
     btn.onclick = async () => {
-      const pid = btn.dataset.id;
+      const pid = btn.dataset.id; 
       await fetch(`/api/cart/${cartId}/products/${pid}/increment`, { method: "PUT" });
-      socket.emit("cartUpdated");
-      loadCart();
+      socket.emit("cartUpdated"); 
+      loadCart(); 
     };
   });
-
+// RESTAR CANTIDAD
   document.querySelectorAll(".decrement").forEach(btn => {
     btn.onclick = async () => {
-      const pid = btn.dataset.id;
+      const pid = btn.dataset.id; 
       await fetch(`/api/cart/${cartId}/products/${pid}/decrement`, { method: "PUT" });
-      socket.emit("cartUpdated");
-      loadCart();
+// AVISAR CAMBIO      
+      socket.emit("cartUpdated");     
+      loadCart(); 
     };
   });
-
+// ELIMINAR PRODUCTO
   document.querySelectorAll(".remove").forEach(btn => {
     btn.onclick = async () => {
-      const pid = btn.dataset.id;
-      await fetch(`/api/cart/${cartId}/products/${pid}`, { method: "DELETE" });
-      socket.emit("cartUpdated");
-      loadCart();
+      const pid = btn.dataset.id; 
+      await fetch(`/api/cart/${cartId}/products/${pid}`, { method: "DELETE" }); 
+      socket.emit("cartUpdated"); 
+      loadCart(); 
     };
   });
-
-  // botones "Agregar al carrito" que están en la lista de productos
+// AGREGAR PRODUCTO
   document.querySelectorAll(".add-to-cart").forEach(btn => {
     btn.onclick = async () => {
-      const pid = btn.dataset.id;
-      await fetch(`/api/cart/${cartId}/products/${pid}`, { method: "POST" });
+      const pid = btn.dataset.id; 
+      await fetch(`/api/cart/${cartId}/products/${pid}`, { method: "POST" }); 
+ // AVISAR CAMBIO      
       socket.emit("cartUpdated");
       loadCart();
     };
   });
 }
-
-// sockets: si hay múltiples clientes podemos refrescar
-socket.on("cartUpdated", () => loadCart());
-socket.on("refreshCart", () => loadCart());
-
-// inicializar
+// CARGAR CARRITO AL INICIO
 window.addEventListener("DOMContentLoaded", () => {
-  loadCart();
+  loadCart(); 
 });
